@@ -16,7 +16,7 @@ The process already starts with some attributes. Let us set some of those:
 `
 process.maxEvents = cms.untracked.PSet(input=cms.untracked.int32(100))
 
-process.options = cms.untracked.PSet(wantSummary=cms.untracked.bool(True))`
+process.options = cms.untracked.PSet(wantSummary=cms.untracked.bool(True))
 `
 that tell us that we want to have at most 100 events as input for this processing, and we want a summary of the processing in the end.
 
