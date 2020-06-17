@@ -18,27 +18,70 @@ What events are we going to process? If we are going to generate new simulated e
 
 The process already starts with some attributes. Let us set some of those:
 
-    process.maxEvents = cms.untracked.PSet(input=cms.untracked.int32(100))
+```
+process.maxEvents = cms.untracked.PSet(input=cms.untracked.int32(100))
 
-    process.options = cms.untracked.PSet(wantSummary=cms.untracked.bool(True))
+process.options = cms.untracked.PSet(wantSummary=cms.untracked.bool(True))
+```
 
 that tell us that we want to have at most 100 events as input for this processing, and we want a summary of the processing in the end.
 
 This block
 
-    process.RandomNumberGeneratorService = cms.Service(
-        "RandomNumberGeneratorService",
-        generator=cms.PSet(
-            engineName=cms.untracked.string("HepJamesRandom"),
-            initialSeed=cms.untracked.uint32(123456789),
+```
+process.RandomNumberGeneratorService = cms.Service(
+    "RandomNumberGeneratorService",
+    generator=cms.PSet(
+        engineName=cms.untracked.string("HepJamesRandom"),
+        initialSeed=cms.untracked.uint32(123456789),
+    ),
+)
+```
+
+configures a **Service** that will furnish random numbers using a given engine "HepJamesRandom", with seed 123456789 to any module called `generator` that asks for it. The generator is, of course, a plugin which calls Pythia8 internally. This **Module** is configured like this:
+
+```
+process.generator = cms.EDFilter(
+    "Pythia8GeneratorFilter",
+    PythiaParameters=cms.PSet(
+        parameterSets=cms.vstring(
+            "pythia8CommonSettings", "pythia8CUEP8M1Settings", "processParameters"
         ),
-    )
-
-configures a **Service** that will furnish random numbers using a given engine "HepJamesRandom", with seed 123456789 to any module called `generator` that asks for it. The generator is, of course, a plugin which calls Pythia8 internally.
-
+        processParameters=cms.vstring(
+            "WeakSingleBoson:ffbar2W = on", "24:onMode = off", "24:onIfAny = 11,12"
+        ),
+        pythia8CUEP8M1Settings=cms.vstring(
+            "Tune:pp 14",
+            "Tune:ee 7",
+            "MultipartonInteractions:pT0Ref=2.4024",
+            "MultipartonInteractions:ecmPow=0.25208",
+            "MultipartonInteractions:expPow=1.6",
+        ),
+        pythia8CommonSettings=cms.vstring(
+            "Tune:preferLHAPDF = 2",
+            "Main:timesAllowErrors = 10000",
+            "Check:epTolErr = 0.01",
+            "Beams:setProductionScalesFromLHEF = off",
+            "SLHA:keepSM = on",
+            "SLHA:minMassSM = 1000.",
+            "ParticleDecays:limitTau0 = on",
+            "ParticleDecays:tau0Max = 10",
+            "ParticleDecays:allowPhotonRadiation = on",
+        ),
+    ),
+    comEnergy=cms.double(13000.0),
+    crossSection=cms.untracked.double(1),
+    filterEfficiency=cms.untracked.double(1),
+    maxEventsToPrint=cms.untracked.int32(1),
+    pythiaHepMCVerbosity=cms.untracked.bool(False),
+    pythiaPylistVerbosity=cms.untracked.int32(1),
+)
 ```
-lalala
-```
 
+This fragment configures a module that wraps an instance of the Pythia8 generator inside cmsRun, which in turn adds an output into the Event. Notice that much of the configuration is the same list of strings you would usually pass to Pythia8 standalone, including the physics process selection `WeakSingleBoson:ffbar2W = on`. Finally:
 
+`process.p = cms.Path(process.generator)`
 
+adds the generator module into the processing path. Run this event generator with: 
+
+`cmsRun test_WToMuNu.py`
