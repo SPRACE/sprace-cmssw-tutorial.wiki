@@ -36,6 +36,9 @@ This block
 
 configures a **Service** that will furnish random numbers using a given engine "HepJamesRandom", with seed 123456789 to any module called `generator` that asks for it. The generator is, of course, a plugin which calls Pythia8 internally.
 
+```
+lalala
+```
 
 
 
