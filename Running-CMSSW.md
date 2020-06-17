@@ -23,3 +23,5 @@ The `cmsrel` command creates the area, and needs to be run only once. The `cmsen
 * https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCMSSWFramework
 
 # Running a simple premade configuration
+
+Check the file [test_WToMuNu.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNu.py)
