@@ -59,6 +59,6 @@ does the same, but in another file and selecting only those events which go succ
 process.ep = cms.EndPath(process.out)
 process.ep150 = cms.EndPath(process.outMET150)
 ```
-which just run the aforementioned OutputModules separately.
+which just run the aforementioned OutputModules separately. EndPaths are special Paths that are guaranteed to run after all other Paths.
 
 If you run the `test_WToMuNu_MET150.py` configuration, you should get two files: output.root and outputMET150.root. Those two files should have the same content (inspect them with the edmDumpEventContent command), but one should have the total 100 events and the other only around 50 events.
