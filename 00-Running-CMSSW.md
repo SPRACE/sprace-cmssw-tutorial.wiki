@@ -22,6 +22,13 @@ The `cmsrel` command creates the area, and needs to be run only once. The `cmsen
 * https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookComputingModel
 * https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCMSSWFramework
 
+The five basic ideas of CMSSW. All of those are only approximately correct, but it is a good approximation:
+1. There is only one CMSSW executable, `cmsRun`.
+1. Configure the CMSSW job with a Python file.
+1. The **Event** is where everything happens. It is a big container, with all the data products (either real data or simulation).
+1. The cmsRun configuration makes the event goes through a series of modular plugins (**Modules**), that process the event sequentially.
+1. Modules cannot directly affect each other. They can only communicate writing and reading data in the event.
+
 # Running a simple premade configuration
 
 Check the file [test_WToMuNu.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNu.py)
