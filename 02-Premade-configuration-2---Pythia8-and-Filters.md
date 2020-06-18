@@ -1,6 +1,6 @@
 The file test_WToMuNu_MET150.py is similar, but it also includes some more advanced features and a cut on the missing ET.
 
-1. The `process.load("somewhere")` is roughly equivalent to
+* The `process.load("somewhere")` is roughly equivalent to
 ```
 from somewhere import *
 process.a = a # for everything that we just imported 
@@ -13,16 +13,16 @@ process.load("SimGeneral.HepPDTESSource.pythiapdt_cfi")
 ```
 load the RandomNumberGenerator service and all seeds related to simulation. It also loads the Pythia ParticleDataTable to be available for modules inside the event.
  
-1. The lines
+* The lines
 ```
 from Configuration.Generator.Pythia8CommonSettings_cfi import *
 from Configuration.Generator.Pythia8CUEP8M1Settings_cfi import *
 ```
 import common settings for Pythia8 and the CUEP8M1 tune (see the previous example).
 
-1. We changed the Pythia8GeneratorFilter process to allow for high pthat.
+* We changed the Pythia8GeneratorFilter process to allow for high pthat.
 
-1. This block
+* This block
 ```
 process.genENeutrinos = cms.EDFilter(
     "PythiaFilter",
@@ -35,11 +35,11 @@ process.genENeutrinos = cms.EDFilter(
 ```
 is an **EDFilter**. It gives a true/false answer, according to conditions described in the configuration and in the module code. If an event fails a filter, the Path is interrupted (processing stops) for that event. There are filters for all kinds of produces: genParticles, tracks, generic "particle candidates"... Here, this module acts on the HepMC product itself, and selects particles with a given ID, status and kinematics. We are selecting on neutrinos, and asking that they have pt > 150 GeV.
 
-1. The processing path has changed to
+* The processing path has changed to
 `process.p = cms.Path(process.generator * process.genENeutrinos)`
 such that we actually filter for events containing high-pt neutrinos.
 
-1. This block
+* This block
 ```
 process.out = cms.OutputModule(
     "PoolOutputModule", fileName=cms.untracked.string("output.root")
@@ -54,7 +54,7 @@ process.outMET150 = process.out.clone(
 ```
 does the same, but in another file and selecting only those events which go successfully through the Path p. Since the Path p has a filter, that means that only events that filter will be output to the file.
 
-1. Finally, there are two **EndPaths**
+* Finally, there are two **EndPaths**
 ```
 process.ep = cms.EndPath(process.out)
 process.ep150 = cms.EndPath(process.outMET150)
