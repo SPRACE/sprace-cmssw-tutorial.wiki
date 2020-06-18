@@ -1,4 +1,4 @@
-The file test_WToMuNu_MET150.py is similar, but it also includes some more advanced features and a cut on the missing ET.
+The file Check the file [test_WToMuNuMET150.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNuMET150.py) is similar, but it also includes some more advanced features and a cut on the missing ET.
 
 * The `process.load("somewhere")` is roughly equivalent to
 ```
@@ -61,4 +61,14 @@ process.ep150 = cms.EndPath(process.outMET150)
 ```
 which just run the aforementioned OutputModules separately. EndPaths are special Paths that are guaranteed to run after all other Paths.
 
-If you run the `test_WToMuNu_MET150.py` configuration, you should get two files: output.root and outputMET150.root. Those two files should have the same content (inspect them with the edmDumpEventContent command), but one should have the total 100 events and the other only around 50 events. Inspect them with
+If you run the test_WToMuNu_MET150.py configuration, you should get two files: output.root and outputMET150.root. Those two files should have the same content (inspect them with the edmDumpEventContent command), but one should have the total 100 events and the other only around 50 events. Inspect them with `edmFileUtil file:output.root`.
+
+The ability to run processing paths in parallel, stop processing when a condition is met and write out only events which go successfully through a path is the kernel of the CMS High-Level Trigger system.
+
+More information:
+* https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrameWork
+* https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideAboutPythonConfigFile
+* https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideEDMParametersForModules
+* https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideEDMPathsAndTriggerBits
+* https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuidePoolInputSources
+* https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideSelectingBranchesForOutput
