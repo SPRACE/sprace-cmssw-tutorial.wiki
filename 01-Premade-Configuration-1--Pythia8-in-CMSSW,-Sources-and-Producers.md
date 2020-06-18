@@ -1,5 +1,3 @@
-# Premade Configuration 1 - Pythia8 in CMSSW
-
 Let us analyze the [test_WToMuNu.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNu.py) premade configuration. The first thing you will notice is that it is written in Python. In general, it is interesting to write configuration files in a full-fledged programming language, as it brings a lot of baked-in features in: arithmetic, logic statements, loops, string operations...
 
 The first line:
@@ -12,7 +10,7 @@ The **process** is the root node of the configuration. You have to create it and
 
 `process = cms.Process("TEST")`
 
-What events are we going to process? If we are going to generate new simulated events, we can start from empty events. Let us create an "EmptySource"
+What events are we going to process? Whatever loads events into memory is the **Source** of events. For instance, one could be reading events from a file. However, if we are going to generate new simulated events, we can start from empty events. Let us create an "EmptySource"
 
 `process.source = cms.Source("EmptySource")`
 
@@ -78,10 +76,12 @@ process.generator = cms.EDFilter(
 )
 ```
 
-This fragment configures a module that wraps an instance of the Pythia8 generator inside cmsRun, which in turn adds an output into the Event. Notice that much of the configuration is the same list of strings you would usually pass to Pythia8 standalone, including the physics process selection `WeakSingleBoson:ffbar2W = on`. Finally:
+This fragment configures a module that wraps an instance of the Pythia8 generator inside cmsRun, which in turn adds an output into the Event. Usually, anything that adds data to the event is an **EDProducer**; in this particular case, this is also an EDFilter (more on that later).
+
+Notice that much of the configuration is the same list of strings you would usually pass to Pythia8 standalone, including the physics process selection `WeakSingleBoson:ffbar2W = on`. Finally:
 
 `process.p = cms.Path(process.generator)`
 
-adds the generator module into the processing path. Run this event generator with: 
+adds the generator module into the processing **Path**. The Path is a list of modules through which the event will pass sequentially. Each module can read data from the event, and/or add data back. Run this event generator with: 
 
 `cmsRun test_WToMuNu.py`
