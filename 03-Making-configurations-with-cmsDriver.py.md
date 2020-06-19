@@ -62,6 +62,16 @@ Let us unpack this command line:
 * `--datatier GEN` is just for bookkeeping
 * `--mc` just means that this processing will be running on MC. Pedantic, but again useful to keep it for bookkeeping.
 * `-n 100` means that we want to run over 100 events from the source.
-* `--customise_commands'process.source.__delattr__("dropDescendantsOfDroppedBranches")\nprocess.source.__delattr__("inputCommands")'` are explicit lines that will be added to the final configuration file. THese are here to work around a bug.
+* `--customise_commands'process.source.__delattr__("dropDescendantsOfDroppedBranches")\nprocess.source.__delattr__("inputCommands")'` are explicit lines that will be added to the final configuration file. These are here to work around a bug.
 * `--python_filename Pythia8Hadronizer_cfg.py` gives an explicit file name to the configuration file.
 * `--no_exec` means that we want to create the configuration, but not immediately run it.
+
+You can run `cmsDriver.py` to have the full range of switches. After you run this command line, open the `Pythia8Hadronizer_cfg.py` and study it. Finally, get the (input.lhe)[https://github.com/SPRACE/hlt-phase2/blob/master/input.lhe], add it to the same directory, and run cmsRun on the new configuration file. It should take at most a few minutes.
+
+Finally, let us do the simulation itself. There are some changes to be made:
+* Change the step from `GEN` to `GEN,SIM`
+* Change the number of events to 15
+* (Optional) change the `processName` to `SIM` and the `dataTier` to `GEN-SIM`
+* Don't forget to change the `python_filename` and `fileout` parameters to not overwrite the previous files!
+
+Run again, and go for lunch.
