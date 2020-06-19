@@ -66,7 +66,7 @@ Let us unpack this command line:
 * `--python_filename Pythia8Hadronizer_cfg.py` gives an explicit file name to the configuration file.
 * `--no_exec` means that we want to create the configuration, but not immediately run it.
 
-You can run `cmsDriver.py` to have the full range of switches. After you run this command line, open the `Pythia8Hadronizer_cfg.py` and study it. Finally, get the [https://github.com/SPRACE/hlt-phase2/blob/master/input.lhe](input.lhe), add it to the same directory, and run cmsRun on the new configuration file. It should take at most a few minutes.
+You can run `cmsDriver.py` to have the full range of switches. After you run this command line, open the `Pythia8Hadronizer_cfg.py` and study it. Finally, get the [input.lhe](https://github.com/SPRACE/hlt-phase2/blob/master/input.lhe), add it to the same directory, and run cmsRun on the new configuration file. It should take at most a few minutes.
 
 Finally, let us do the simulation itself. There are some changes to be made:
 * Change the step from `GEN` to `GEN,SIM`
