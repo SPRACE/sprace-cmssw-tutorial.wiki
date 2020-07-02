@@ -1,13 +1,29 @@
-In Run 2, one of the trigger paths used for the Disappearing Tracks analysis was `HLT_MET105_IsoTrk50`. That path was available in many HLT menus used in 2018, including in the `/online/collisions/2018/2e34/v3.5/HLT/V10` menu. That path, as it name suggests, selected events with missing Et above 105 GeV and an isolated track with pt above 50 GeV. It went like this:
+# Introduction
 
+In Run 2, one of the trigger paths used for the Disappearing Tracks analysis was `HLT_MET105_IsoTrk50`. That path was available in many HLT menus used in 2018, including in the `/online/collisions/2018/2e34/v3.5/HLT/V10` menu. That path, as it name suggests, selected events with missing Et above 105 GeV and an isolated track with pt above 50 GeV. 
+
+# The full trigger configuration
+
+By loading the file `full_hlt.py`, we can look at its paths and sequences in detail.
 ```
-process.HLT_MET105_IsoTrk50_v9 = cms.Path( process.HLTBeginSequence + process.hltL1sETM80ToETM150 + process.hltPreMET105IsoTrk50 + process.H\
-LTRecoMETSequence + process.hltMET105 + process.HLTHBHENoiseCleanerSequence + process.hltMetClean + process.hltMETClean65 + process.HLTRecoJ\
-etSequenceAK4PrePF + process.HLTDoLocalPixelSequence + process.HLTDoLocalStripSequence + process.HLTRecopixelvertexingSequence + process.HLT\
-IterativeTrackingIter02 + process.hltDeDxEstimatorProducer + process.hltTrk50Filter + process.HLTEndSequence )
+cmsrel CMSSW_10_1_10 # if needed
+cd CMSSW_10_1_10/src
+cmsenv
+python -i full_hlt.py
 ```
 
-Let us look at it in detail:
+Let us start by looking at the path itself
+```
+>>> process.HLT_MET105_IsoTrk50_v9
+cms.Path(hltTriggerType+hltGtStage2Digis+hltGtStage2ObjectMap+hltScalersRawToDigi+hltOnlineBeamSpot+hltL1sETM80ToETM150+hltPreMET105IsoTrk50+hltEcalDigis+hltEcalUncalibRecHit+hltEcalDetIdToBeRecovered+hltEcalRecHit+hltHcalDigis+hltHbhePhase1Reco+hltHbhereco+hltHfprereco+hltHfreco+hltHoreco+hltTowerMakerForAll+hltMet+hltMET105+hltHcalNoiseInfoProducer+hltHcalTowerNoiseCleanerWithrechit+hltMetClean+hltMETClean65+hltEcalDigis+hltEcalUncalibRecHit+hltEcalDetIdToBeRecovered+hltEcalRecHit+hltHcalDigis+hltHbhePhase1Reco+hltHbhereco+hltHfprereco+hltHfreco+hltHoreco+hltTowerMakerForAll+hltAK4CaloJetsPF+hltAK4CaloJetsPFEt5+hltSiPixelDigis+hltSiPixelClusters+hltSiPixelClustersCache+hltSiPixelRecHits+hltSiStripExcludedFEDListProducer+hltSiStripRawToClustersFacility+hltSiStripClusters+hltPixelTracksFilter+hltPixelTracksFitter+hltPixelTracksTrackingRegions+hltPixelLayerQuadruplets+hltPixelTracksHitDoublets+hltPixelTracksHitQuadruplets+hltPixelTracks+hltPixelVertices+hltTrimmedPixelVertices+hltIter0PFLowPixelSeedsFromPixelTracks+hltIter0PFlowCkfTrackCandidates+hltIter0PFlowCtfWithMaterialTracks+hltIter0PFlowTrackCutClassifier+hltIter0PFlowTrackSelectionHighPurity+hltIter1ClustersRefRemoval+hltIter1MaskedMeasurementTrackerEvent+hltIter1PixelLayerQuadruplets+hltIter1PFlowPixelTrackingRegions+hltIter1PFlowPixelClusterCheck+hltIter1PFlowPixelHitDoublets+hltIter1PFlowPixelHitQuadruplets+hltIter1PixelTracks+hltIter1PFLowPixelSeedsFromPixelTracks+hltIter1PFlowCkfTrackCandidates+hltIter1PFlowCtfWithMaterialTracks+hltIter1PFlowTrackCutClassifierPrompt+hltIter1PFlowTrackCutClassifierDetached+hltIter1PFlowTrackCutClassifierMerged+hltIter1PFlowTrackSelectionHighPurity+hltIter1Merged+hltIter1TrackRefsForJets4Iter2+hltAK4Iter1TrackJets4Iter2+hltIter1TrackAndTauJets4Iter2+hltIter2ClustersRefRemoval+hltIter2MaskedMeasurementTrackerEvent+hltIter2PixelLayerTriplets+hltIter2PFlowPixelTrackingRegions+hltIter2PFlowPixelClusterCheck+hltIter2PFlowPixelHitDoublets+hltIter2PFlowPixelHitTriplets+hltIter2PFlowPixelSeeds+hltIter2PFlowCkfTrackCandidates+hltIter2PFlowCtfWithMaterialTracks+hltIter2PFlowTrackCutClassifier+hltIter2PFlowTrackSelectionHighPurity+hltIter2Merged+hltDoubletRecoveryClustersRefRemoval+hltDoubletRecoveryMaskedMeasurementTrackerEvent+hltDoubletRecoveryPixelLayersAndRegions+hltDoubletRecoveryPFlowPixelClusterCheck+hltDoubletRecoveryPFlowPixelHitDoublets+hltDoubletRecoveryPFlowPixelSeeds+hltDoubletRecoveryPFlowCkfTrackCandidates+hltDoubletRecoveryPFlowCtfWithMaterialTracks+hltDoubletRecoveryPFlowTrackCutClassifier+hltDoubletRecoveryPFlowTrackSelectionHighPurity+hltMergedTracks+hltDeDxEstimatorProducer+hltTrk50Filter+hltBoolEnd)
+```
+
+... it's a mess. The problem is that loading the file expands all sequences. If we instead we look at the file itself with an editor, we are able to see something that makes a bit more sense:
+```
+process.HLT_MET105_IsoTrk50_v9 = cms.Path( process.HLTBeginSequence + process.hltL1sETM80ToETM150 + process.hltPreMET105IsoTrk50 + process.HLTRecoMETSequence + process.hltMET105 + process.HLTHBHENoiseCleanerSequence + process.hltMetClean + process.hltMETClean65 + process.HLTRecoJetSequenceAK4PrePF + process.HLTDoLocalPixelSequence + process.HLTDoLocalStripSequence + process.HLTRecopixelvertexingSequence + process.HLTIterativeTrackingIter02 + process.hltDeDxEstimatorProducer + process.hltTrk50Filter + process.HLTEndSequence )
+```
+
+Let us look at each of those building blocks in isolation.
 
 ## L1 seed
 
@@ -175,3 +191,35 @@ cms.EDFilter("EtMinCaloJetSelector",
 
 Why do we make these minimal jets? The reason is that they are used in **iterative tracking**. In iterative tracking:
 > In the first iteration only the tracks seeded with very tight requirements are reconstructed, and the corresponding hits are locked. In the following iterations, the seeding selection becomes looser and looser, and is applied to the subset of hits not used in the earlier iterations.
+
+## Local Tracker reconstruction
+```
+process.HLTDoLocalPixelSequence + process.HLTDoLocalStripSequence
+```
+No big issues here. Local subdetector reconstruction is fairly stable at this point.
+
+## Tracking sequences
+
+These are the big workhorses of the path.
+
+```
+>>> process.HLTRecopixelvertexingSequence
+cms.Sequence(hltPixelTracksFilter+hltPixelTracksFitter+hltPixelTracksTrackingRegions+hltPixelLayerQuadruplets+hltPixelTracksHitDoublets+hltPixelTracksHitQuadruplets+hltPixelTracks+hltPixelVertices+hltTrimmedPixelVertices)
+```
+
+and
+
+```
+>>> process.HLTIterativeTrackingIter02
+cms.Sequence(hltIter0PFLowPixelSeedsFromPixelTracks+hltIter0PFlowCkfTrackCandidates+hltIter0PFlowCtfWithMaterialTracks+hltIter0PFlowTrackCutClassifier+hltIter0PFlowTrackSelectionHighPurity+hltIter1ClustersRefRemoval+hltIter1MaskedMeasurementTrackerEvent+hltIter1PixelLayerQuadruplets+hltIter1PFlowPixelTrackingRegions+hltIter1PFlowPixelClusterCheck+hltIter1PFlowPixelHitDoublets+hltIter1PFlowPixelHitQuadruplets+hltIter1PixelTracks+hltIter1PFLowPixelSeedsFromPixelTracks+hltIter1PFlowCkfTrackCandidates+hltIter1PFlowCtfWithMaterialTracks+hltIter1PFlowTrackCutClassifierPrompt+hltIter1PFlowTrackCutClassifierDetached+hltIter1PFlowTrackCutClassifierMerged+hltIter1PFlowTrackSelectionHighPurity+hltIter1Merged+hltIter1TrackRefsForJets4Iter2+hltAK4Iter1TrackJets4Iter2+hltIter1TrackAndTauJets4Iter2+hltIter2ClustersRefRemoval+hltIter2MaskedMeasurementTrackerEvent+hltIter2PixelLayerTriplets+hltIter2PFlowPixelTrackingRegions+hltIter2PFlowPixelClusterCheck+hltIter2PFlowPixelHitDoublets+hltIter2PFlowPixelHitTriplets+hltIter2PFlowPixelSeeds+hltIter2PFlowCkfTrackCandidates+hltIter2PFlowCtfWithMaterialTracks+hltIter2PFlowTrackCutClassifier+hltIter2PFlowTrackSelectionHighPurity+hltIter2Merged+hltDoubletRecoveryClustersRefRemoval+hltDoubletRecoveryMaskedMeasurementTrackerEvent+hltDoubletRecoveryPixelLayersAndRegions+hltDoubletRecoveryPFlowPixelClusterCheck+hltDoubletRecoveryPFlowPixelHitDoublets+hltDoubletRecoveryPFlowPixelSeeds+hltDoubletRecoveryPFlowCkfTrackCandidates+hltDoubletRecoveryPFlowCtfWithMaterialTracks+hltDoubletRecoveryPFlowTrackCutClassifier+hltDoubletRecoveryPFlowTrackSelectionHighPurity+hltMergedTracks)
+```
+
+We will write material on them soon.
+
+# The simplified trigger configuration
+
+The `full_hlt.py` contains **all** the HLT paths used in that menu, plus a lot of other ancillary configurations. We will work, for the time being, with a simplified version that contains only the path we are interested in: `simplified.py`. Unfortunately, that version doesn't have the sub-sequences defined; it simply lists all the modules one after another. It runs fine, however, and already has some special infrastructure that make it easy to run over a given set of input files:
+
+```
+cmsRun simplified.py inputFiles=file:/home/trtomei/data/skim_HighPU_325308/Run325308_LS97to107_PU121p5.root maxEvents=10
+```
