@@ -223,3 +223,72 @@ The `full_hlt.py` contains **all** the HLT paths used in that menu, plus a lot o
 ```
 cmsRun simplified.py inputFiles=file:/home/trtomei/data/skim_HighPU_325308/Run325308_LS97to107_PU121p5.root maxEvents=10
 ```
+
+## A first homework: rates
+
+Run `simplified.py` in the high-PU events:
+
+```
+$ ls /home/trtomei/data/skim_HighPU_325308
+Run325308_LS108To117_PU121p4.root
+Run325308_LS125to135_PU119p6.root
+Run325308_LS125to135_PU122p7.root
+Run325308_LS125to135_PU128p0.root
+Run325308_LS125to135_PU99p8.root
+Run325308_LS46to56_PU109p7.root
+Run325308_LS46to56_PU112p9.root
+Run325308_LS46to56_PU115p7.root
+Run325308_LS46to56_PU116p7.root
+Run325308_LS46to56_PU96p5.root
+Run325308_LS62to72_PU111p3.root
+Run325308_LS62to72_PU117p4.root
+Run325308_LS62to72_PU125p6.root
+Run325308_LS62to72_PU97p2.root
+Run325308_LS81to90_PU115p8.root
+Run325308_LS97to107_PU101p3.root
+Run325308_LS97to107_PU121p5.root
+Run325308_LS97to107_PU124p8.root
+Run325308_LS97to107_PU130p2.root
+```
+
+and calculate number of events passing vs pileup.
+
+## A second homework: timing
+
+Add the following lines to simplified.py
+
+```
+# configure the FastTimerService
+process.load( "HLTrigger.Timer.FastTimerService_cfi" )
+# print a text summary at the end of the job
+process.FastTimerService.printEventSummary         = False
+process.FastTimerService.printRunSummary           = False
+process.FastTimerService.printJobSummary           = True
+
+# enable DQM plots
+process.FastTimerService.enableDQM                 = True
+
+# enable per-path DQM plots (starting with CMSSW 9.2.3-patch2)
+process.FastTimerService.enableDQMbyPath           = True
+
+# enable per-module DQM plots
+process.FastTimerService.enableDQMbyModule         = True
+
+# enable per-event DQM plots vs lumisection
+process.FastTimerService.enableDQMbyLumiSection    = True
+process.FastTimerService.dqmLumiSectionsRange      = 200
+
+# set the time resolution of the DQM plots
+process.FastTimerService.dqmTimeRange              = 4000.
+process.FastTimerService.dqmTimeResolution         =   10.
+process.FastTimerService.dqmPathTimeRange          = 1000.
+process.FastTimerService.dqmPathTimeResolution     =    5.
+process.FastTimerService.dqmModuleTimeRange        =  200.
+process.FastTimerService.dqmModuleTimeResolution   =    1.
+
+# set the base DQM folder for the plots
+process.FastTimerService.dqmPath                   = 'HLT/TimerService'
+process.FastTimerService.enableDQMbyProcesses      = False
+```
+
+to load the `FastTimerService`. This will produce a series of DQM files, that contain histograms of timing measurements.
