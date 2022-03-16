@@ -62,7 +62,6 @@ Let us unpack this command line:
 * `--datatier GEN` is just for bookkeeping
 * `--mc` just means that this processing will be running on MC. Pedantic, but again useful to keep it for bookkeeping.
 * `-n 100` means that we want to run over 100 events from the source.
-* `--customise_commands'process.source.__delattr__("dropDescendantsOfDroppedBranches")\nprocess.source.__delattr__("inputCommands")'` are explicit lines that will be added to the final configuration file. These are here to work around a bug.
 * `--python_filename Pythia8Hadronizer_cfg.py` gives an explicit file name to the configuration file.
 * `--no_exec` means that we want to create the configuration, but not immediately run it.
 
