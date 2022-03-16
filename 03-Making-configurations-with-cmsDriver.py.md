@@ -38,7 +38,7 @@ To the `cmsDriver.py`, use the following command:
 cmsDriver.py Configuration/GenProduction/python/Hadronizer_TuneCP5_13TeV_generic_LHE_pythia8_cff.py \
   --filein 'file:input.lhe' \
   --fileout 'output.root' \
-  --geometry Extended2026D49 --era Phase2C9 --conditions auto:phase2_realistic_T15 \
+  --geometry DB:Extended --era Run3 --conditions auto:phase1_2021_realistic \
   --processName GEN \
   --step GEN \
   --eventcontent FEVTSIM \
@@ -55,7 +55,7 @@ Let us unpack this command line:
 * `Configuration/GenProduction/python/Hadronizer_TuneCP5_13TeV_generic_LHE_pythia8_cff.py` is the name of a configuration file fragment that will be used as basis for the configuration. It is a Pythia8 hadronizer - i.e., Pythia will be used only to shower, hadronize and decay a set of particles that will be coming from somewhere else (see next bullet).
 * `--filein 'file:input.lhe'` means that we are going to read in an LHE file called input.lhe. The `file:` prefix means that the file is local. `cmsDriver.py` is smart enough to read the `.lhe` suffix, and select the correct kind of source (LHESource).
 * `--fileout 'output.root'` means that we are going to write the events in that file.
-* `--geometry Extended2026D49 --era Phase2C9 --conditions auto:phase2_realistic_T15` are commands related to detector geometry, alignment and calibrations. Not terribly useful for a simple Pythia run, but they have to be there.
+* `--geometry DB:Extended --era Run3 --conditions auto:phase1_2021_realistic` are commands related to detector geometry, alignment and calibrations. Not terribly useful for a simple Pythia run, but they have to be there.
 * `--processName GEN` is any name you want, but we usually give the same name as the step we are performing (see next bullet).
 * `--step GEN` means we are doing the **Generation** step. We are going to do everything that is related to the MonteCarlo truth event (the jargon is "generator-level"). This includes running Pythia and any other add-ons we want on top of it; format shifting the HepMC event to something easier to use (`genParticles`); and creating generator-level jets and missing transverse energy (MET).
 * `--eventcontent FEVTSIM` defines what products we are going to write out in the file. There are predefined event contents in CMSSW; `FEVTSIM` means "essentially everything possible, both real data and simulation".
@@ -66,7 +66,7 @@ Let us unpack this command line:
 * `--python_filename Pythia8Hadronizer_cfg.py` gives an explicit file name to the configuration file.
 * `--no_exec` means that we want to create the configuration, but not immediately run it.
 
-You can run `cmsDriver.py` to have the full range of switches. After you run this command line, open the `Pythia8Hadronizer_cfg.py` and study it. Finally, get the [input.lhe](https://github.com/SPRACE/hlt-phase2/blob/master/input.lhe), add it to the same directory, and run cmsRun on the new configuration file. It should take at most a few minutes.
+You can run `cmsDriver.py` to have the full range of switches. After you run this command line, open the `Pythia8Hadronizer_cfg.py` and study it. Finally, get the [input.lhe](https://github.com/SPRACE/sprace-cmssw-tutorial/blob/master/input.lhe), add it to the same directory, and run cmsRun on the new configuration file. It should take at most a few minutes.
 
 Finally, let us do the simulation itself. There are some changes to be made:
 * Change the step from `GEN` to `GEN,SIM`
