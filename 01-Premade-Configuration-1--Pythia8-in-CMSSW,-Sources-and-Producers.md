@@ -60,8 +60,6 @@ process.generator = cms.EDFilter(
             "Main:timesAllowErrors = 10000",
             "Check:epTolErr = 0.01",
             "Beams:setProductionScalesFromLHEF = off",
-            "SLHA:keepSM = on",
-            "SLHA:minMassSM = 1000.",
             "ParticleDecays:limitTau0 = on",
             "ParticleDecays:tau0Max = 10",
             "ParticleDecays:allowPhotonRadiation = on",
@@ -76,7 +74,7 @@ process.generator = cms.EDFilter(
 )
 ```
 
-This fragment configures a module that wraps an instance of the Pythia8 generator inside cmsRun, which in turn adds an output into the Event. Usually, anything that adds data to the event is an **EDProducer**; in this particular case, this is also an EDFilter (more on that later).
+This fragment configures a module that wraps an instance of the Pythia8 generator inside cmsRun, which in turn adds an output into the Event. Usually, anything that adds data to the event is an **EDProducer**; in this particular case, this is also an **EDFilter** (more on that later).
 
 Notice that much of the configuration is the same list of strings you would usually pass to Pythia8 standalone, including the physics process selection `WeakSingleBoson:ffbar2W = on`. Finally:
 
