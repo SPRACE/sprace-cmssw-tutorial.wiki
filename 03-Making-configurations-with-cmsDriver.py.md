@@ -45,7 +45,6 @@ cmsDriver.py Configuration/GenProduction/python/Hadronizer_TuneCP5_13TeV_generic
   --datatier GEN \
   --mc \
   -n 100 \
-  --customise_commands 'process.source.__delattr__("dropDescendantsOfDroppedBranches")\nprocess.source.__delattr__("inputCommands")' \
   --python_filename Pythia8Hadronizer_cfg.py \
   --no_exec
 ``` 
