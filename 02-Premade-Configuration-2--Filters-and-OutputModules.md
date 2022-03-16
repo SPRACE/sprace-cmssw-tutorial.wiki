@@ -1,4 +1,4 @@
-The file Check the file [test_WToMuNuMET150.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNuMET150.py) is similar, but it also includes some more advanced features and a cut on the missing ET.
+The file [test_WToMuNuMET150.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNuMET150.py) is similar, but it also includes some more advanced features and a cut on the missing ET.
 
 * The `process.load("somewhere")` is roughly equivalent to
 ```
