@@ -74,3 +74,10 @@ Finally, let us do the simulation itself. There are some changes to be made:
 * Don't forget to change the `python_filename` and `fileout` parameters to not overwrite the previous files!
 
 Run again, and go for lunch.
+
+## Homework
+
+ * What does a LHE file contain?
+ * What are the paths in this configuration file? What do they mean?
+ * Dump the fully expanded configuration file with `edmConfigDump Pythia8Hadronizer_cfg.py &> full.py`. What are the modules in the "main" path? What do they do?
+ * Inspect the content of the output file with `edmDumpEventContent output.root &> eventContent.txt`. What is the content? What does each line represent? Can you link these to the modules?
