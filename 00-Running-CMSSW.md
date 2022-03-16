@@ -31,4 +31,4 @@ The five basic ideas of CMSSW. All of those are only approximately correct, but 
 
 # Running a simple premade configuration
 
-Check the file [test_WToMuNu.py](https://github.com/SPRACE/hlt-phase2/blob/master/test_WToMuNu.py)
+Check the file [test_WToMuNu.py](https://github.com/SPRACE/sprace-cmssw-tutorial/blob/master/test_WToMuNu.py)
