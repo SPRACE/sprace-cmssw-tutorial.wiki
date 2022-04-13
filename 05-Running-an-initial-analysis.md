@@ -128,4 +128,18 @@ process.trkPrinter = cms.EDAnalyzer("TrackPrinter",
 process.p = cms.Path(process.trkPrinter)
 ```
 Notice the name of your `EDAnalyzer` ("TrackPrinter") as opposed to its label in the code `trkPrinter`.
-Notice also the name of the product you want to get from the `Event` ("generalTracks") as opposed to the parameter name that your name uses internally (`tracks`)
+Notice also the name of the product you want to get from the `Event` ("generalTracks") as opposed to the parameter name that your name uses internally (`tracks`). Run it with
+```
+cmsRun test_TrackPrinter_cfg.py
+```
+and you should have the pt ot the tracks in the screen!
+
+```
+...
+Begin processing the 400th record. Run 1, Event 500, LumiSection 5 on stream 0 at 13-Apr-2022 23:19:01.000 CEST
+This track pt is 5.45468
+This track pt is 3.2081
+This track pt is 17.7129
+This track pt is 3.77042
+...
+```
