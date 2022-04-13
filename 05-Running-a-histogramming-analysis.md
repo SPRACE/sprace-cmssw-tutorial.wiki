@@ -70,5 +70,16 @@ iEvent.get(tracksToken_)
 
 In this example, we do everything in one go. We immediately use the return value of the `get()` function as a generator to loop over the tracks:
 ```
-for(
+  for (const auto& track : iEvent.get(tracksToken_)) {
+    // do something with track parameters, e.g, plot the charge.
+    // int charge = track.charge();
+  }
+```
+In principle, if you want to save the tracks you just go somewhere, you could just create a reference variable in the code and have them there for later.
+```
+const TrackCollection& theTracks = iEvent.get(tracksToken_);
+for (const auto& track : theTracks) {
+    // do something with track parameters, e.g, plot the charge.
+    // int charge = track.charge();
+}
 ```
