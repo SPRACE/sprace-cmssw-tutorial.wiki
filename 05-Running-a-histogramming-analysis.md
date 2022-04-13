@@ -32,7 +32,7 @@ Let's focus on some of the preamble. The line
 ```
 class TrackPrinter : public edm::one::EDAnalyzer<edm::one::SharedResources> {
 ```
-means that your analyzer (`TrackPrinter`) inherits from the `EDAnalyzer` type.
+means that your analyzer (`TrackPrinter`) is a kind of `EDAnalyzer` (keyword: inheritance).
 It has a couple of functions predefined.
 Most important is the `analyze()` member function: this is the function that is automatically called by the framework for each event.
 That means that the event loop (equivalent to a `for (size_t i=0; i!=nEvents; ++i) {}` loop) is automatically managed for you!
@@ -83,3 +83,10 @@ for (const auto& track : theTracks) {
     // int charge = track.charge();
 }
 ```
+By the way, how do you know what the `Event` `get()`s you? It depends on the token!
+The `tracksToken_` is of type `edm::EDGetTokenT<TrackCollection>`;
+it is a token specialized in `TrackCollection` objects, much like a 
+`std::vector<int>` is a `std::vector` specialized in `int` objects (keyword: template).
+So, the `Event` will give you back a `TrackCollection`.
+By the way, a little secret: the `TrackCollection` is really just a nice name for a `std::vector<reco::Track>`
+(keyword: typedef).
