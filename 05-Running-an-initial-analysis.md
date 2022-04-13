@@ -101,7 +101,7 @@ for (const auto& track : theTracks) {
     }
 }
 ```
-Compile your code with `scram b`.
+Compile your code with `scram b`. If it works you should see the line `>> Package TestAnalyzer/TrackPrinter built` in the output.
 
 ## Test
 
@@ -132,7 +132,7 @@ process.p = cms.Path(process.trkPrinter)
 Notice the name of your `EDAnalyzer` ("TrackPrinter") as opposed to its label in the code `trkPrinter`.
 Notice also the name of the product you want to get from the `Event` ("generalTracks") as opposed to the parameter name that your name uses internally (`tracks`). Run it with
 ```
-cmsRun test_TrackPrinter_cfg.py
+cmsRun testTrackPrinter_cfg.py
 ```
 and you should have the pt ot the tracks in the screen!
 
@@ -156,5 +156,9 @@ cd TestAnalyzer/
 mkedanlzr TrackPrinter
 cd TrackPrinter
 # edit the plugins/TrackPrinter.cc file, or just get it from this repo:
-
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/master/TrackPrinter.cc -O plugins/TrackPrinter.cc
+scram b
+# get the config file from this repo:
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/master/testTrackPrinter_cfg.py -O test/testTrackPrinter_cfg.py
+cmsRun test/TrackPrinter_cfg.py
 ```
