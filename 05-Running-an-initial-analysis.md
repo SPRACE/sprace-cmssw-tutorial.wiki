@@ -93,12 +93,14 @@ By the way, a little secret: the `TrackCollection` is really just a nice name fo
 
 So, now that you can loop over the tracks, what can you do? In principle, we can already do analysis!
 The simplest thing is, of course, to print to the screen. Let's print their pt, but only for tracks with pt > 3 GeV:
+```
 const TrackCollection& theTracks = iEvent.get(tracksToken_);
 for (const auto& track : theTracks) {
     if(track.pt() > 3.0) {
        std::cout << "This track pt is " << track.pt() << std::endl;
     }
 }
+```
 Compile your code with `scram b`.
 
 ## Test
@@ -142,4 +144,17 @@ This track pt is 3.2081
 This track pt is 17.7129
 This track pt is 3.77042
 ...
+```
+
+## Summary
+```
+cmsrel CMSSW_12_2_0
+cd CMSSW_12_2_0/src/
+cmsenv
+mkdir TestAnalyzer
+cd TestAnalyzer/
+mkedanlzr TrackPrinter
+cd TrackPrinter
+# edit the plugins/TrackPrinter.cc file, or just get it from this repo:
+
 ```
