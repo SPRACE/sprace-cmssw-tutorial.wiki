@@ -19,7 +19,7 @@ You will see the structure of the new directory. Go to the `TrackAnalyzer/plugin
 ### Include files
 
 Basic infrastructure to setup an `EDAnalyzer` (EDAnalyzer.h), 
-access the `Event` (Event.h),
+access the current `Event` (Event.h),
 access the CMSSW configuration file (ParameterSet.h)
 and
 get data from the event with a given "tag" (InputTag.h).
@@ -28,10 +28,47 @@ The example uses Tracks, so it automatically includes the Track.h and TrackFwd.h
 
 ## Preamble
 
-Let's focus on some of the preamble.
-
+Let's focus on some of the preamble. The line
 ```
 class TrackPrinter : public edm::one::EDAnalyzer<edm::one::SharedResources> {
 ```
+means that your analyzer (`TrackPrinter`) inherits from the `EDAnalyzer` type.
+It has a couple of functions predefined.
+Most important is the `analyze()` member function: this is the function that is automatically called by the framework for each event.
+That means that the event loop (equivalent to a `for (size_t i=0; i!=nEvents; ++i) {}` loop) is automatically managed for you!
+The function has access to a reference to both the current `Event` (`const edm::Event&`) and
+to the current `EventSetup` (`const edm::EventSetup&`).
+We will be using only the former for now.
 
-Your analyzer (`TrackPrinter`) *inherits* from the `EDAnalyzer` type.
+Finally there is
+```
+edm::EDGetTokenT<TrackCollection> tracksToken_;  //used to select what tracks to read from configuration file
+```
+that, as the comment says, holds a "token" that allows you to access a `TrackCollection` from the event.
+
+## Constructor
+
+```
+TrackPrinter::TrackPrinter(const edm::ParameterSet& iConfig)
+    : tracksToken_(consumes<TrackCollection>(iConfig.getUntrackedParameter<edm::InputTag>("tracks"))) {
+```
+is the beginning of the the constructor.
+Here you setup everything that you need to do at the beginning of your analysis.
+In particular, we are warning the framework that we are going to "consume" a `TrackCollection` from the `Event`;
+it needs to know that it order to set itself up to make things run as smooth as possible.
+For instance, it may decide to find the `TrackCollection` for you in parallel as it is doing something else, since it is multithreaded.
+We also let it know that the `TrackCollection` we are interested on has an `InputTag` that will be read from the configuration file, in the `tracks` parameter.
+
+At this point the framework knows that, for every event, it has to make the "tracks" available for you in the `tracksToken_` variable.
+
+## Loop
+
+In the body of the `analyze()` function, we can tell the `Event` that we want our `tracksToken_` ready, by using its `get()` function:
+```
+iEvent.get(tracksToken_)
+```
+
+In this example, we do everything in one go. We immediately use the return value of the `get()` function as a generator to loop over the tracks:
+```
+for(
+```
