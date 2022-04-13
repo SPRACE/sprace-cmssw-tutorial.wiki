@@ -61,14 +61,14 @@ We also let it know that the `TrackCollection` we are interested on has an `Inpu
 
 At this point the framework knows that, for every event, it has to make the "tracks" available for you in the `tracksToken_` variable.
 
-## Loop
+## Event loop
 
 In the body of the `analyze()` function, we can tell the `Event` that we want our `tracksToken_` ready, by using its `get()` function:
 ```
 iEvent.get(tracksToken_)
 ```
 
-In this example, we do everything in one go. We immediately use the return value of the `get()` function as a generator to loop over the tracks:
+In this example, we do everything in one go. We immediately use the return value of the `get()` function as a generator to loop over the tracks of the `Event`:
 ```
   for (const auto& track : iEvent.get(tracksToken_)) {
     // do something with track parameters, e.g, plot the charge.
@@ -90,3 +90,40 @@ it is a token specialized in `TrackCollection` objects, much like a
 So, the `Event` will give you back a `TrackCollection`.
 By the way, a little secret: the `TrackCollection` is really just a nice name for a `std::vector<reco::Track>`
 (keyword: typedef).
+
+So, now that you can loop over the tracks, what can you do? In principle, we can already do analysis!
+The simplest thing is, of course, to print to the screen. Let's print their pt, but only for tracks with pt > 3 GeV:
+const TrackCollection& theTracks = iEvent.get(tracksToken_);
+for (const auto& track : theTracks) {
+    if(track.pt() > 3.0) {
+       std::cout << "This track pt is " << track.pt() << std::endl;
+    }
+}
+Compile your code with `scram b`.
+
+## Test
+
+Now you need to, again, make a configuration file that has a `Source`, your module with a given label, and a `Path` that has your module in it. The `testTrackPrinter_cfg.py` has all that you need, we reproduce it here:
+
+```
+import FWCore.ParameterSet.Config as cms
+
+# process
+process = cms.Process("TEST")
+
+# number of events to be processed and source file
+process.maxEvents = cms.untracked.PSet(
+    input = cms.untracked.int32(400)
+)
+
+process.source = cms.Source("PoolSource",
+                            fileNames = cms.untracked.vstring('/store/relval/CMSSW_12_2_0/RelValTTbar_14TeV/GEN-SIM-RECO/122X_mcRun3_2021_realistic_v5-v2/2580000/ac85ff65-dcea-4e7d-9995-d512f4bdafcf.root'
+                                                    )
+)
+
+process.trackPrinter = cms.EDAnalyzer("TrackPrinter",
+    tracks = cms.untracked.InputTag("generalTracks")
+)
+
+process.p = cms.Path(process.trackPrinter)
+```
