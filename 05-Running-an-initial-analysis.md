@@ -156,9 +156,9 @@ cd TestAnalyzer/
 mkedanlzr TrackPrinter
 cd TrackPrinter
 # edit the plugins/TrackPrinter.cc file, or just get it from this repo:
-wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/master/TrackPrinter.cc -O plugins/TrackPrinter.cc
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/TrackPrinter.cc -O plugins/TrackPrinter.cc
 scram b
 # get the config file from this repo:
-wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/master/testTrackPrinter_cfg.py -O test/testTrackPrinter_cfg.py
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/testTrackPrinter_cfg.py -O test/testTrackPrinter_cfg.py
 cmsRun test/TrackPrinter_cfg.py
 ```
