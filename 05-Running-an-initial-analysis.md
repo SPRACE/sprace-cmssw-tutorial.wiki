@@ -1,8 +1,8 @@
 Prepare a CMSSW area, including a "SubSystem" (in our case we can just call it `TestAnalyzer`)
 
 ```
-cmsrel CMSSW_12_2_0
-cd CMSSW_12_2_0/src/
+cmsrel CMSSW_12_2_1_patch1
+cd CMSSW_12_2_1_patch1/src/
 cmsenv
 mkdir TestAnalyzer
 cd TestAnalyzer/
@@ -148,8 +148,8 @@ This track pt is 3.77042
 
 ## Summary
 ```
-cmsrel CMSSW_12_2_0
-cd CMSSW_12_2_0/src/
+cmsrel CMSSW_12_2_1_patch1
+cd CMSSW_12_2_1_patch1/src/
 cmsenv
 mkdir TestAnalyzer
 cd TestAnalyzer/
