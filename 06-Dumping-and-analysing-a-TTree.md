@@ -149,8 +149,9 @@ wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/TrackDu
 wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/BuildFile.xml -O plugins/BuildFile.xml
 scram b
 # get the config file from this repo:
-wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/testTrackPrinter_cfg.py -O test/testTrackDumper_cfg.py
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/testTrackDumper_cfg.py -O test/testTrackDumper_cfg.py
 cmsRun test/testTrackDumper_cfg.py
+
 ```
 
 ## Further resources
