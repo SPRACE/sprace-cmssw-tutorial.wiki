@@ -134,6 +134,25 @@ tree_tracks->Draw("numTracks")
 ```
 to see a nice histogram of the number of tracks!
 
+## Summary
+
+```
+cmsrel CMSSW_12_2_1_patch1
+cd CMSSW_12_2_1_patch1/src/
+cmsenv
+mkdir TestAnalyzer
+cd TestAnalyzer/
+mkedanlzr TrackDumper
+cd TrackDumper
+# edit the plugins/TrackDumper.cc and plugins/BuildFile.xml file, or just get them from this repo:
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/TrackDumper.cc -O plugins/TrackDumper.cc
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/BuildFile.xml -O plugins/BuildFile.xml
+scram b
+# get the config file from this repo:
+wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/testTrackPrinter_cfg.py -O test/testTrackDumper_cfg.py
+cmsRun test/testTrackDumper_cfg.py
+```
+
 ## Further resources
  * ROOT documentation: https://root.cern.ch/doc/master/index.html
  * The Nevis ROOT tutorials: https://www.nevis.columbia.edu/~seligman/root-class/
