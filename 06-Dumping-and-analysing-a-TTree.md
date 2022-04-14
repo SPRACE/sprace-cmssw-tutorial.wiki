@@ -12,7 +12,7 @@ cd TrackDumper/
 
 Edit the `plugins/TrackDumper.cc` file.
 
-## Includes
+## Include files
 
 Add the following include files:
 ```
