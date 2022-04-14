@@ -18,7 +18,20 @@ You will see the structure of the new directory. Go to the `TrackAnalyzer/plugin
 
 ## Include files
 
-Basic infrastructure to setup an `EDAnalyzer` (EDAnalyzer.h), 
+```
+#include "FWCore/Framework/interface/Frameworkfwd.h"
+#include "FWCore/Framework/interface/one/EDAnalyzer.h"
+
+#include "FWCore/Framework/interface/Event.h"
+#include "FWCore/Framework/interface/MakerMacros.h"
+
+#include "FWCore/ParameterSet/interface/ParameterSet.h"
+#include "FWCore/Utilities/interface/InputTag.h"
+#include "DataFormats/TrackReco/interface/Track.h"
+#include "DataFormats/TrackReco/interface/TrackFwd.h"
+```
+
+Basic infrastructure to setup an `EDAnalyzer` (Frameworkfwd.h, EDAnalyzer.h, MakerMacros.h), 
 access the current `Event` (Event.h),
 access the CMSSW configuration file (ParameterSet.h)
 and
