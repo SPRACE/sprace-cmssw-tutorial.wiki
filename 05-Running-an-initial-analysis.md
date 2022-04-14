@@ -160,6 +160,6 @@ wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/TrackPr
 scram b
 # get the config file from this repo:
 wget https://raw.githubusercontent.com/SPRACE/sprace-cmssw-tutorial/main/testTrackPrinter_cfg.py -O test/testTrackPrinter_cfg.py
-cmsRun test/test_TrackPrinter_cfg.py
+cmsRun test/testTrackPrinter_cfg.py
 
 ```
