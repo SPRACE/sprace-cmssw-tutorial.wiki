@@ -4,16 +4,16 @@ Assert that CVMFS is installed in the machine. Then:
 
     export CMS_PATH=/cvmfs/cms.cern.ch
     source $CMS_PATH/cmsset_default.sh
-    export SCRAM_ARCH=slc7_amd64_gcc10
+    export SCRAM_ARCH=el8_amd64_gcc10
 
 (I suggest you add those lines to your `.bashrc` of `.bash_profile`)
 
 # Setting up a CMSSW development area
 
-The version for CMSSW that we are working with for the time being is `CMSSW_12_2_1_patch1`. So:
+The version for CMSSW that we are working with for the time being is `CMSSW_12_5_2_patch1`. So:
 
-    cmsrel CMSSW_12_2_1_patch1
-    cd CMSSW_12_2_1_patch1/src
+    cmsrel CMSSW_12_5_2_patch1
+    cd CMSSW_12_5_2_patch1/src
     cmsenv
 
 The `cmsrel` command creates the area, and needs to be run only once. The `cmsenv` command should be used every time to setup the environment development (correct versions of gcc, python, ...)
